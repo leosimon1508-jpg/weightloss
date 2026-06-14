@@ -1,0 +1,12 @@
+{
+  "name": "coreshift-netlify",
+  "version": "1.0.0",
+  "description": "CoreShift weight loss guide — Netlify static site + Functions",
+  "private": true,
+  "dependencies": {
+    "stripe": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

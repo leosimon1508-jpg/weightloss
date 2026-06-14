@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreShift — Guide Pratique Perte de Poids & Jeûne Intermittent</title>
+  <meta name="description" content="Le guide complet de rééquilibrage métabolique basé sur le jeûne intermittent. Protocole scientifiquement prouvé pour éliminer les graisses sans privation extrême.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --emerald: #059669; --emerald-light: #d1fae5; --emerald-dark: #047857;
+      --black: #1a1a1a; --gray-50: #f9fafb; --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb; --gray-400: #9ca3af; --gray-500: #6b7280;
+      --gray-600: #4b5563; --gray-700: #374151; --gray-900: #111827;
+      --bg: #fbfbf9; --red: #dc2626; --red-light: #fef2f2; --amber-light: #fffbeb;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", sans-serif; background: var(--bg); color: var(--black); min-height: 100vh; overflow-x: hidden; }
+
+    /* ── HEADER ── */
+    header { max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gray-100); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -1px; text-transform: uppercase; }
+    .brand-name span { color: var(--emerald); }
+    .brand-tag { background: #ecfdf5; color: #065f46; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid #a7f3d0; display: none; }
+    @media(min-width:640px){ .brand-tag { display: inline-block; } }
+    .lang-toggle { background: white; border: 1px solid var(--gray-200); border-radius: 999px; padding: 4px; display: flex; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .lang-btn { padding: 4px 14px; font-size: 11px; font-weight: 800; text-transform: uppercase; border: none; border-radius: 999px; cursor: pointer; transition: all 0.15s; background: transparent; color: var(--gray-400); }
+    .lang-btn.active { background: var(--black); color: white; }
+
+    /* ── MAIN GRID ── */
+    main { max-width: 1280px; margin: 0 auto; padding: 48px 40px; display: grid; grid-template-columns: 1fr; gap: 48px; }
+    @media(min-width:1024px){ main { grid-template-columns: 7fr 5fr; align-items: start; } }
+    @media(max-width:640px){ header { padding: 16px 20px; } main { padding: 32px 20px; gap: 40px; } }
+
+    /* ── LEFT COLUMN ── */
+    .edition-badge { display: inline-block; background: #d1fae5; color: #065f46; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; padding: 5px 14px; border-radius: 999px; margin-bottom: 24px; }
+    .hero-heading { font-size: clamp(52px, 8vw, 92px); font-weight: 900; line-height: 0.9; letter-spacing: -2px; text-transform: uppercase; color: var(--gray-900); margin-bottom: 28px; }
+    .hero-heading .accent { color: var(--emerald); }
+    .hero-desc { font-size: 17px; font-weight: 500; color: var(--gray-500); max-width: 520px; line-height: 1.65; margin-bottom: 32px; }
+    .meta-row { display: grid; grid-template-columns: auto 1px auto; gap: 16px 24px; border-top: 1px solid var(--gray-100); border-bottom: 1px solid var(--gray-100); padding: 20px 0; margin-bottom: 32px; max-width: 520px; align-items: center; }
+    .meta-divider { height: 40px; background: var(--gray-200); }
+    .meta-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-400); margin-bottom: 4px; }
+    .meta-val { font-size: 28px; font-weight: 900; color: var(--gray-900); }
+    .meta-val-sm { font-size: 16px; font-weight: 800; color: var(--gray-900); }
+    .meta-sub { font-size: 11px; font-weight: 700; color: var(--emerald); margin-top: 2px; }
+
+    /* ── CHAPTER TEASER ── */
+    .teaser-card { background: white; border: 1px solid var(--gray-100); border-radius: 16px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); max-width: 520px; }
+    .teaser-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .teaser-title { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-900); display: flex; align-items: center; gap: 8px; }
+    .teaser-title svg { color: var(--emerald); }
+    .teaser-count { font-size: 11px; font-weight: 700; color: var(--gray-400); }
+    .chapter-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .ch-btn { font-size: 10px; font-weight: 800; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--gray-100); background: var(--gray-50); color: var(--gray-500); cursor: pointer; transition: all 0.15s; }
+    .ch-btn.active { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .teaser-box { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: 10px; padding: 16px; }
+    .teaser-section-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--emerald-dark); margin-bottom: 8px; }
+    .teaser-excerpt { font-size: 12px; color: var(--gray-500); line-height: 1.6; font-style: italic; }
+    .teaser-lock { font-size: 10px; color: var(--gray-400); margin-top: 8px; display: flex; align-items: center; gap: 4px; font-family: monospace; }
+    .teaser-lock span { color: var(--emerald); font-size: 12px; }
+
+    /* ── TRUST INDICATORS ── */
+    .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 520px; margin-top: 28px; }
+    .trust-item { display: flex; align-items: flex-start; gap: 10px; font-size: 11px; color: var(--gray-400); line-height: 1.5; }
+    .trust-icon { flex-shrink: 0; width: 24px; height: 24px; background: #ecfdf5; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--emerald); font-size: 13px; }
+    .trust-item strong { display: block; color: var(--black); font-size: 12px; margin-bottom: 2px; }
+
+    /* ── RIGHT COLUMN: CHECKOUT ── */
+    .checkout-card { background: white; border: 1px solid var(--gray-200); border-radius: 24px; padding: 40px; box-shadow: 0 32px 64px -12px rgba(0,0,0,0.06); }
+    .checkout-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+    .checkout-title { font-size: 17px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.3px; }
+    .checkout-sub { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-400); margin-top: 2px; }
+    .card-badges { display: flex; gap: 6px; }
+    .badge { font-size: 9px; font-weight: 800; color: var(--gray-400); border: 1px solid var(--gray-200); padding: 3px 6px; border-radius: 4px; text-transform: uppercase; }
+
+    /* form */
+    .form-group { margin-bottom: 20px; }
+    .form-label { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-400); display: block; margin-bottom: 6px; }
+    .input-wrap { position: relative; }
+    .input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 14px; pointer-events: none; }
+    input[type=email], input[type=text], input[type=password] {
+      width: 100%; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 10px;
+      padding: 12px 14px 12px 38px; font-size: 14px; font-family: inherit; font-weight: 500;
+      outline: none; transition: all 0.15s; color: var(--black);
+    }
+    input:focus { border-color: var(--emerald); background: white; box-shadow: 0 0 0 3px rgba(5,150,105,0.08); }
+    .card-block { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 10px; padding: 14px; }
+    .card-number-wrap { position: relative; margin-bottom: 12px; }
+    .card-icon { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 14px; }
+    .card-number-input { width: 100%; background: transparent; border: none; outline: none; font-family: monospace; font-size: 14px; font-weight: 600; letter-spacing: 1px; padding: 6px 6px 6px 28px; color: var(--black); }
+    .card-row { display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; padding-top: 10px; border-top: 1px solid var(--gray-100); gap: 0; }
+    .card-divider { height: 24px; background: var(--gray-200); }
+    .card-sub-input { width: 100%; background: transparent; border: none; outline: none; font-family: monospace; font-size: 12px; font-weight: 600; padding: 4px 8px; text-align: center; color: var(--black); }
+    .form-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .autofill-btn { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: var(--emerald); background: #ecfdf5; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+
+    /* stripe live notice */
+    .stripe-live-notice { background: rgba(236,253,245,0.5); border: 1px solid #d1fae5; border-radius: 10px; padding: 16px; text-align: center; margin-bottom: 4px; }
+    .stripe-live-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #065f46; display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 6px; }
+    .stripe-live-desc { font-size: 11px; color: var(--gray-500); line-height: 1.5; }
+
+    /* error */
+    .error-box { background: var(--red-light); border: 1px solid #fecaca; border-radius: 10px; padding: 12px 16px; display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #b91c1c; font-weight: 500; margin-bottom: 16px; }
+    .error-box svg { flex-shrink: 0; margin-top: 1px; }
+
+    /* sandbox warning */
+    .sandbox-warning { background: var(--amber-light); border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-top: 16px; font-size: 10px; color: #92400e; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; }
+
+    /* submit btn */
+    .submit-btn { width: 100%; background: var(--black); color: white; border: none; border-radius: 12px; padding: 16px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.15); margin-top: 4px; }
+    .submit-btn:hover:not(:disabled) { background: var(--emerald); }
+    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+    .spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* checkout footer */
+    .checkout-footer { margin-top: 20px; text-align: center; }
+    .secure-row { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--gray-400); font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .secure-row span { color: var(--emerald); font-size: 14px; }
+    .checkout-note { font-size: 10px; color: var(--gray-400); line-height: 1.5; max-width: 280px; margin: 0 auto; }
+
+    /* ── SUCCESS CARD ── */
+    .success-card { background: white; border: 2px solid var(--emerald); border-radius: 24px; padding: 40px; box-shadow: 0 32px 64px -12px rgba(5,150,105,0.1); text-align: center; display: none; }
+    .success-icon { width: 64px; height: 64px; background: #d1fae5; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 28px; }
+    .success-title { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .success-sub { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-400); margin-bottom: 28px; }
+    .success-email-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px; padding: 16px; text-align: left; margin-bottom: 24px; }
+    .success-email-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #065f46; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .success-email-desc { font-size: 11px; color: #047857; margin-bottom: 8px; }
+    .success-email-addr { font-size: 12px; font-weight: 700; font-family: monospace; background: white; padding: 6px 10px; border-radius: 6px; border: 1px solid #a7f3d0; word-break: break-all; }
+    .download-btn { width: 100%; background: var(--emerald); color: white; border: none; border-radius: 12px; padding: 16px; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.15s; text-decoration: none; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(5,150,105,0.25); }
+    .download-btn:hover { background: var(--emerald-dark); }
+    .back-btn { background: none; border: none; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-400); cursor: pointer; transition: color 0.15s; }
+    .back-btn:hover { color: var(--black); }
+    .success-footer { font-size: 10px; color: var(--gray-400); line-height: 1.5; border-top: 1px solid var(--gray-100); padding-top: 20px; margin-top: 20px; }
+
+    /* ── SANDBOX DEV SECTION ── */
+    .sandbox-section { max-width: 1280px; margin: 0 auto; padding: 48px 40px; border-top: 1px dashed var(--gray-200); }
+    @media(max-width:640px){ .sandbox-section { padding: 32px 20px; } }
+    .sandbox-header { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+    @media(min-width:768px){ .sandbox-header { flex-direction: row; justify-content: space-between; align-items: flex-start; } }
+    .sandbox-tag { display: inline-block; background: var(--gray-100); color: var(--black); font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--gray-200); margin-bottom: 6px; }
+    .sandbox-title { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .sandbox-desc { font-size: 11px; color: var(--gray-500); max-width: 560px; line-height: 1.6; }
+    .status-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 5px 12px; border-radius: 6px; font-size: 10px; font-weight: 800; }
+    .pill.live { background: #d1fae5; color: #065f46; }
+    .pill.sim { background: #fef3c7; color: #92400e; }
+    .empty-inbox { background: var(--gray-50); border: 1px dashed var(--gray-200); border-radius: 16px; padding: 48px; text-align: center; color: var(--gray-400); }
+    .empty-inbox-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+    .empty-inbox-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .empty-inbox-desc { font-size: 11px; max-width: 260px; margin: 0 auto; line-height: 1.5; }
+    .email-card { border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .email-card-header { background: var(--gray-100); padding: 10px 16px; border-bottom: 1px solid var(--gray-200); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .email-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; }
+    .delivered-badge { background: #d1fae5; color: #065f46; font-size: 9px; font-weight: 900; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; }
+    .email-time { font-size: 10px; color: var(--gray-400); font-family: monospace; font-weight: 700; }
+    .email-subject { padding: 8px 16px; background: white; border-bottom: 1px solid var(--gray-100); font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .email-body { padding: 24px; background: white; display: flex; justify-content: center; }
+    .email-body-inner { width: 100%; max-width: 480px; background: var(--bg); padding: 16px; border-radius: 10px; border: 1px solid var(--gray-100); }
+    .email-log { background: var(--gray-100); padding: 6px 16px; font-family: monospace; font-size: 9px; color: var(--gray-500); display: flex; justify-content: space-between; }
+    .email-log .log-ok { color: var(--emerald-dark); font-weight: 700; }
+
+    /* ── FOOTER ── */
+    footer { max-width: 1280px; margin: 0 auto; padding: 32px 40px; border-top: 1px solid var(--gray-100); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gray-400); }
+    @media(min-width:768px){ footer { flex-direction: row; justify-content: space-between; text-align: left; } @media(max-width:640px){ footer { padding: 24px 20px; } }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--gray-400); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--emerald); }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <div class="brand">
+      <div class="brand-name">CoreShift<span>.</span></div>
+      <span class="brand-tag" id="brand-tag">Rééquilibrage Métabolique</span>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══ -->
+  <main>
+
+    <!-- LEFT COLUMN -->
+    <section>
+      <div class="edition-badge" id="edition-badge">ÉDITION 2026 — DISPONIBLE</div>
+      <h1 class="hero-heading" id="hero-heading">
+        PERDRE DU<br>POIDS<br><span class="accent">DURABLEMENT.</span>
+      </h1>
+      <p class="hero-desc" id="hero-desc">
+        Le guide complet de rééquilibrage métabolique basé sur le jeûne intermittent. Un protocole scientifiquement prouvé pour éliminer les graisses sans privation extrême.
+      </p>
+
+      <div class="meta-row">
+        <div>
+          <div class="meta-label" id="meta-label-1">INVESTISSEMENT</div>
+          <div class="meta-val">€50.00</div>
+        </div>
+        <div class="meta-divider"></div>
+        <div>
+          <div class="meta-label" id="meta-label-2">FORMAT DIRECT</div>
+          <div class="meta-val-sm" id="meta-format">EBook Interactif</div>
+          <div class="meta-sub" id="meta-sub">PDF Inclus</div>
+        </div>
+      </div>
+
+      <!-- Chapter Teaser -->
+      <div class="teaser-card">
+        <div class="teaser-header">
+          <div class="teaser-title">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span id="teaser-title-text">Aperçu des Chapitres</span>
+          </div>
+          <span class="teaser-count" id="teaser-count">6 sections détaillées</span>
+        </div>
+        <div class="chapter-btns" id="chapter-btns"></div>
+        <div class="teaser-box">
+          <div class="teaser-section-title" id="teaser-section-title"></div>
+          <p class="teaser-excerpt" id="teaser-excerpt"></p>
+          <p class="teaser-lock"><span>🔒</span><span id="teaser-lock-text">Contenu sécurisé déverrouillé après achat</span></p>
+        </div>
+      </div>
+
+      <!-- Trust -->
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">✓</div>
+          <div><strong id="trust-1-title">Téléchargement Immédiat</strong><span id="trust-1-desc">Accédez au guide dans votre navigateur et par e-mail en 10 secondes.</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">✓</div>
+          <div><strong id="trust-2-title">Remboursement Garanti</strong><span id="trust-2-desc">Satisfait ou remboursé sous 14 jours si vous ne constatez aucun progrès.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <section>
+
+      <!-- CHECKOUT CARD -->
+      <div class="checkout-card" id="checkout-card">
+        <div class="checkout-header">
+          <div>
+            <div class="checkout-title" id="checkout-title">Paiement Sécurisé</div>
+            <div class="checkout-sub">Stripe Gateway Engine</div>
+          </div>
+          <div class="card-badges">
+            <span class="badge">Visa</span><span class="badge">MC</span><span class="badge">Amex</span>
+          </div>
+        </div>
+
+        <div id="form-container">
+          <!-- EMAIL -->
+          <div class="form-group">
+            <label class="form-label" id="email-label">Votre adresse e-mail (pour l'envoi du guide)</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉</span>
+              <input type="email" id="email-input" placeholder="vous@exemple.com" required />
+            </div>
+          </div>
+
+          <!-- CARD (shown only in sandbox mode) -->
+          <div id="card-section">
+            <div class="form-header-row">
+              <label class="form-label" id="card-label">Informations de carte bancaire</label>
+              <button class="autofill-btn" onclick="prefillCard()" id="autofill-btn">⚡ <span id="autofill-text">Carte de test</span></button>
+            </div>
+            <div class="card-block">
+              <div class="card-number-wrap">
+                <span class="card-icon">💳</span>
+                <input type="text" class="card-number-input" id="card-number" placeholder="4242 4242 4242 4242" maxlength="19" />
+              </div>
+              <div class="card-row">
+                <input type="text" class="card-sub-input" id="card-expiry" placeholder="MM/YY" maxlength="5" />
+                <div class="card-divider"></div>
+                <input type="password" class="card-sub-input" id="card-cvc" placeholder="CVC" maxlength="4" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STRIPE LIVE NOTICE (hidden by default, shown if stripeLive) -->
+          <div class="stripe-live-notice" id="stripe-live-notice" style="display:none;">
+            <div class="stripe-live-title">✨ <span id="stripe-live-title">Vérification Stripe Live</span></div>
+            <p class="stripe-live-desc" id="stripe-live-desc">Vous allez être dirigé vers l'interface officielle de Stripe pour acquérir le produit : prod_UhOEIVK9FdqnZx.</p>
+          </div>
+
+          <!-- ERROR -->
+          <div class="error-box" id="error-box" style="display:none;">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="error-text"></span>
+          </div>
+
+          <!-- SUBMIT -->
+          <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">
+            <span>🔒</span><span id="submit-text">Payer 50.00 € maintenant</span>
+          </button>
+
+          <!-- SANDBOX WARNING -->
+          <div class="sandbox-warning" id="sandbox-warning">
+            ⚠ <span id="sandbox-text">Boutique en Mode Test : saisissez n'importe quelle carte fictive conforme pour valider votre simulation.</span>
+          </div>
+        </div>
+
+        <div class="checkout-footer">
+          <div class="secure-row"><span>🛡</span><span id="secure-text">Crypté par SSL & Stripe</span></div>
+          <p class="checkout-note" id="checkout-note">Le lien de téléchargement unique de votre guide sera envoyé instantanément à votre adresse email.</p>
+        </div>
+      </div>
+
+      <!-- SUCCESS CARD -->
+      <div class="success-card" id="success-card">
+        <div class="success-icon">✅</div>
+        <div class="success-title" id="success-title">Achat Confirmé !</div>
+        <div class="success-sub" id="success-sub">Paiement de 50,00 € réussi</div>
+        <div class="success-email-box">
+          <div class="success-email-label">✉ <span id="success-email-label">Email envoyé avec succès</span></div>
+          <p class="success-email-desc" id="success-email-desc">Le lien de téléchargement unique a été expédié à l'adresse :</p>
+          <div class="success-email-addr" id="success-email-addr"></div>
+        </div>
+        <a class="download-btn" id="download-btn" href="#" target="_blank" rel="noreferrer">⬇ <span id="download-btn-text">Ouvrir l'Ebook en Ligne</span></a>
+        <button class="back-btn" id="back-btn" onclick="resetForm()">Retourner à la boutique</button>
+        <div class="success-footer" id="success-footer">Vous pouvez lire le guide complet, le sauvegarder en PDF ou l'imprimer directement.</div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ══ SANDBOX SECTION ══ -->
+  <section class="sandbox-section" id="sandbox-section">
+    <div class="sandbox-header">
+      <div>
+        <span class="sandbox-tag" id="sandbox-tag">Outils de Test Sandbox</span>
+        <div class="sandbox-title" id="sandbox-title">🖥 Console d'E-mails Simulés</div>
+        <p class="sandbox-desc" id="sandbox-desc">Notre architecture est construite sur l'API Mailjet. Renseignez <code>MJ_APIKEY_PUBLIC</code> et <code>MJ_APIKEY_PRIVATE</code> pour des envois réels. En mode simulation, lisez vos emails ci-dessous.</p>
+      </div>
+      <div class="status-pills">
+        <span class="pill sim" id="mailjet-pill">Mailjet : Simulé</span>
+        <span class="pill sim" id="stripe-pill">Stripe : Simulé</span>
+      </div>
+    </div>
+    <div id="inbox-area">
+      <div class="empty-inbox">
+        <div class="empty-inbox-icon">📭</div>
+        <div class="empty-inbox-title" id="empty-title">Aucun e-mail détecté</div>
+        <p class="empty-inbox-desc" id="empty-desc">Complétez la simulation de paiement pour générer votre lien automatique.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <span id="footer-copy">© 2026 CoreShift Dynamics Inc. Tous droits réservés.</span>
+    <div class="footer-links">
+      <a href="#" id="link-medical">Avis Médical</a>
+      <a href="#" id="link-terms">Conditions Générales</a>
+      <a href="#" id="link-support">Support Client</a>
+    </div>
+  </footer>
+
+<script>
+// ──────────────────────────────────────────────
+//  DATA
+// ──────────────────────────────────────────────
+const SECTIONS = {
+  fr: [
+    { title: "1. Comprendre le jeûne intermittent", excerpt: "Le jeûne intermittent consiste à alterner des périodes où l'on mange et des périodes où l'on ne consomme pas de calories." },
+    { title: "2. Pourquoi cela aide à perdre du poids", excerpt: "Le jeûne intermittent peut réduire l'apport calorique global et aider certaines personnes à mieux contrôler leur faim." },
+    { title: "3. Guide pas à pas", excerpt: "Étape 1 : Choisissez un protocole simple, par exemple 12/12 ou 14/10 pour démarrer en douceur." },
+    { title: "4. Exemple de journée en 16/8", excerpt: "08h00–12h00 : eau, café ou thé sans sucre. 12h00 : premier repas équilibré (protéines maigres, glucides complexes)." },
+    { title: "5. Erreurs fréquentes à éviter", excerpt: "Manger trop peu de protéines entraîne une perte musculaire au lieu de graisse. Négliger l'hydratation aggrave la sensation de faim." },
+    { title: "6. Suivre ses progrès", excerpt: "Mesurez votre poids à intervalles réguliers et évaluez votre niveau d'énergie, votre faim et votre qualité de sommeil." },
+  ],
+  en: [
+    { title: "1. Understanding Intermittent Fasting", excerpt: "Intermittent fasting (IF) is an eating pattern that cycles between voluntary periods of fasting and eating." },
+    { title: "2. Why It Supports Weight Loss", excerpt: "Fasting periods help decrease overall caloric intake, optimize insulin sensitivity, and regulate appetite hormones." },
+    { title: "3. Step-by-Step Blueprint", excerpt: "Step 1: Start simple. Choose an approachable window such as 12/12 or 14/10 to ease your body into the pattern." },
+    { title: "4. Example Day of a 16/8 Routine", excerpt: "08:00–12:00 PM: Water, black coffee, or sugar-free green tea only. 12:00 PM: First dense, balanced meal." },
+    { title: "5. Critical Pitfalls to Sidestep", excerpt: "Under-consuming protein risks muscle atrophy instead of fat reduction. Neglecting hydration triggers false hunger cues." },
+    { title: "6. Monitoring Your Progress", excerpt: "Track body weight on set schedules, measure waistline/hip parameters, and record physical energy indexes." },
+  ]
+};
+
+// ──────────────────────────────────────────────
+//  STATE
+// ──────────────────────────────────────────────
+let lang = 'fr';
+let activeChapter = 0;
+let config = { stripeLive: false, mailjetLive: false, senderEmail: '' };
+let recentEmails = [];
+let purchaseData = null;
+let isSubmitting = false;
+
+// ──────────────────────────────────────────────
+//  TRANSLATIONS
+// ──────────────────────────────────────────────
+const T = {
+  fr: {
+    brandTag: 'Rééquilibrage Métabolique', edition: 'ÉDITION 2026 — DISPONIBLE',
+    heading: 'PERDRE DU<br>POIDS<br><span class="accent">DURABLEMENT.</span>',
+    desc: 'Le guide complet de rééquilibrage métabolique basé sur le jeûne intermittent. Un protocole scientifiquement prouvé pour éliminer les graisses sans privation extrême.',
+    metaLabel1: 'INVESTISSEMENT', metaLabel2: 'FORMAT DIRECT', metaFormat: 'EBook Interactif', metaSub: 'PDF Inclus',
+    teaserTitle: 'Aperçu des Chapitres', teaserCount: '6 sections détaillées',
+    teaserLock: 'Contenu sécurisé déverrouillé après achat',
+    trust1Title: 'Téléchargement Immédiat', trust1Desc: 'Accédez au guide dans votre navigateur et par e-mail en 10 secondes.',
+    trust2Title: 'Remboursement Garanti', trust2Desc: 'Satisfait ou remboursé sous 14 jours si vous ne constatez aucun progrès.',
+    checkoutTitle: 'Paiement Sécurisé', emailLabel: 'Votre adresse e-mail (pour l\'envoi du guide)',
+    cardLabel: 'Informations de carte bancaire', autofillText: 'Carte de test',
+    stripeLiveTitle: 'Vérification Stripe Live',
+    stripeLiveDesc: 'Vous allez être dirigé vers l\'interface officielle de Stripe pour acquérir le produit : prod_UhOEIVK9FdqnZx.',
+    submitText: 'Payer 50.00 € maintenant', submitting: 'Sécurisation...',
+    secureText: 'Crypté par SSL & Stripe',
+    checkoutNote: 'Le lien de téléchargement unique de votre guide sera envoyé instantanément à votre adresse email.',
+    sandboxText: 'Boutique en Mode Test : saisissez n\'importe quelle carte fictive conforme pour valider votre simulation.',
+    successTitle: 'Achat Confirmé !', successSub: 'Paiement de 50,00 € réussi',
+    successEmailLabel: 'Email envoyé avec succès',
+    successEmailDesc: 'Le lien de téléchargement unique a été expédié à l\'adresse :',
+    downloadBtnText: 'Ouvrir l\'Ebook en Ligne', backBtn: 'Retourner à la boutique',
+    successFooter: 'Vous pouvez lire le guide complet, le sauvegarder en PDF ou l\'imprimer directement.',
+    sandboxTag: 'Outils de Test Sandbox', sandboxTitle: '🖥 Console d\'E-mails Simulés',
+    sandboxDesc: 'Notre architecture est construite sur l\'API Mailjet. Renseignez <code>MJ_APIKEY_PUBLIC</code> et <code>MJ_APIKEY_PRIVATE</code> pour des envois réels.',
+    mailjetPill: (live) => live ? 'Mailjet : Live ✔' : 'Mailjet : Simulé',
+    stripePill: (live) => live ? 'Stripe : Live ✔' : 'Stripe : Simulé',
+    emptyTitle: 'Aucun e-mail détecté', emptyDesc: 'Complétez la simulation de paiement pour générer votre lien automatique.',
+    emailFrom: 'De :', emailTo: 'À :', emailSubject: 'Sujet :',
+    delivered: 'LIVRÉ', footerCopy: '© 2026 CoreShift Dynamics Inc. Tous droits réservés.',
+    linkMedical: 'Avis Médical', linkTerms: 'Conditions Générales', linkSupport: 'Support Client',
+    errInvalidEmail: 'Veuillez saisir une adresse email valide.',
+    errInvalidCard: 'Numéro de carte invalide (16 chiffres requis).',
+    errCanceled: 'La transaction a été annulée.',
+    errStripe: 'Erreur Stripe',
+  },
+  en: {
+    brandTag: 'Metabolic Reset', edition: '2026 EDITION — OUT NOW',
+    heading: 'LOSE<br>WEIGHT<br><span class="accent">SUSTAINABLY.</span>',
+    desc: 'The comprehensive guide to metabolic reset. Scientifically backed, zero-fad nutrition protocols designed for permanent and sustainable fat loss.',
+    metaLabel1: 'INVESTMENT', metaLabel2: 'FORMAT', metaFormat: 'Printable EBook', metaSub: 'PDF Included',
+    teaserTitle: 'Chapter Teaser Previews', teaserCount: '6 comprehensive sections',
+    teaserLock: 'Secure premium content unlocked upon checkout',
+    trust1Title: 'Instant Delivery', trust1Desc: 'Secure the guide instantly in your browser window and via email.',
+    trust2Title: 'Happiness Guaranteed', trust2Desc: '14-day zero-hassle refund if you don\'t find value in the material.',
+    checkoutTitle: 'Secure Checkout', emailLabel: 'Your Email Address (For guide delivery)',
+    cardLabel: 'Card Information', autofillText: 'Autofill Test',
+    stripeLiveTitle: 'Stripe Hosted Checkout',
+    stripeLiveDesc: 'You will be transferred immediately to Stripe hosted checkout to purchase: prod_UhOEIVK9FdqnZx.',
+    submitText: 'Pay €50.00 Now', submitting: 'Processing secure payment...',
+    secureText: 'Secure Payment by Stripe',
+    checkoutNote: 'A permanent backup download link will be dispatched automatically to your inbox immediately on purchase verification.',
+    sandboxText: 'Sandbox Simulator Active: Enter any dummy credit card numbers to experience the transaction flow.',
+    successTitle: 'Purchase Completed!', successSub: 'Processed €50.00 Successful via Stripe',
+    successEmailLabel: 'Automatic Email Dispatched',
+    successEmailDesc: 'A secure backup download link has been delivered to your inbox:',
+    downloadBtnText: 'Open Your Ebook Online', backBtn: 'Back to store',
+    successFooter: 'You can read the electronic guide anytime, save it as a PDF document, or run physical prints.',
+    sandboxTag: 'Sandbox Simulator Tools', sandboxTitle: '🖥 Mock Sandbox Local Email Inbox',
+    sandboxDesc: 'Our production mail flow uses the Mailjet API. Provide <code>MJ_APIKEY_PUBLIC</code> and <code>MJ_APIKEY_PRIVATE</code> keys to activate real-time delivery.',
+    mailjetPill: (live) => live ? 'Mailjet API: Live ✔' : 'Mailjet API: Simulated',
+    stripePill: (live) => live ? 'Stripe SSL: Live ✔' : 'Stripe SSL: Simulated',
+    emptyTitle: 'No Automated Mails Logged Yet', emptyDesc: 'Simulate a purchase to trigger the automatic digital delivery link.',
+    emailFrom: 'From:', emailTo: 'To:', emailSubject: 'Subject:',
+    delivered: 'DELIVERED', footerCopy: '© 2026 CoreShift Dynamics Inc. All Rights Reserved.',
+    linkMedical: 'Medical Disclaimer', linkTerms: 'Terms of Service', linkSupport: 'Get Help',
+    errInvalidEmail: 'Please enter a valid email address.',
+    errInvalidCard: 'Invalid card number (16 digits required).',
+    errCanceled: 'The transaction was canceled.',
+    errStripe: 'Stripe Error',
+  }
+};
+
+// ──────────────────────────────────────────────
+//  LANG SWITCH
+// ──────────────────────────────────────────────
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.getElementById('btn-fr').classList.toggle('active', l === 'fr');
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  applyTranslations();
+  renderChapters();
+  renderInbox();
+}
+
+function applyTranslations() {
+  const t = T[lang];
+  document.getElementById('brand-tag').textContent = t.brandTag;
+  document.getElementById('edition-badge').textContent = t.edition;
+  document.getElementById('hero-heading').innerHTML = t.heading;
+  document.getElementById('hero-desc').textContent = t.desc;
+  document.getElementById('meta-label-1').textContent = t.metaLabel1;
+  document.getElementById('meta-label-2').textContent = t.metaLabel2;
+  document.getElementById('meta-format').textContent = t.metaFormat;
+  document.getElementById('meta-sub').textContent = t.metaSub;
+  document.getElementById('teaser-title-text').textContent = t.teaserTitle;
+  document.getElementById('teaser-count').textContent = t.teaserCount;
+  document.getElementById('teaser-lock-text').textContent = t.teaserLock;
+  document.getElementById('trust-1-title').textContent = t.trust1Title;
+  document.getElementById('trust-1-desc').textContent = t.trust1Desc;
+  document.getElementById('trust-2-title').textContent = t.trust2Title;
+  document.getElementById('trust-2-desc').textContent = t.trust2Desc;
+  document.getElementById('checkout-title').textContent = t.checkoutTitle;
+  document.getElementById('email-label').textContent = t.emailLabel;
+  document.getElementById('card-label').textContent = t.cardLabel;
+  document.getElementById('autofill-text').textContent = t.autofillText;
+  document.getElementById('stripe-live-title').textContent = t.stripeLiveTitle;
+  document.getElementById('stripe-live-desc').textContent = t.stripeLiveDesc;
+  document.getElementById('submit-text').textContent = t.submitText;
+  document.getElementById('secure-text').textContent = t.secureText;
+  document.getElementById('checkout-note').textContent = t.checkoutNote;
+  document.getElementById('sandbox-text').textContent = t.sandboxText;
+  document.getElementById('success-title').textContent = t.successTitle;
+  document.getElementById('success-sub').textContent = t.successSub;
+  document.getElementById('success-email-label').textContent = t.successEmailLabel;
+  document.getElementById('success-email-desc').textContent = t.successEmailDesc;
+  document.getElementById('download-btn-text').textContent = t.downloadBtnText;
+  document.getElementById('back-btn').textContent = t.backBtn;
+  document.getElementById('success-footer').textContent = t.successFooter;
+  document.getElementById('sandbox-tag').textContent = t.sandboxTag;
+  document.getElementById('sandbox-title').textContent = t.sandboxTitle;
+  document.getElementById('sandbox-desc').innerHTML = t.sandboxDesc;
+  document.getElementById('mailjet-pill').textContent = t.mailjetPill(config.mailjetLive);
+  document.getElementById('stripe-pill').textContent = t.stripePill(config.stripeLive);
+  document.getElementById('empty-title').textContent = t.emptyTitle;
+  document.getElementById('empty-desc').textContent = t.emptyDesc;
+  document.getElementById('footer-copy').textContent = t.footerCopy;
+  document.getElementById('link-medical').textContent = t.linkMedical;
+  document.getElementById('link-terms').textContent = t.linkTerms;
+  document.getElementById('link-support').textContent = t.linkSupport;
+}
+
+// ──────────────────────────────────────────────
+//  CHAPTERS
+// ──────────────────────────────────────────────
+function renderChapters() {
+  const secs = SECTIONS[lang];
+  const wrap = document.getElementById('chapter-btns');
+  wrap.innerHTML = secs.map((s, i) => `
+    <button class="ch-btn${i === activeChapter ? ' active' : ''}" onclick="selectChapter(${i})">Ch. ${i + 1}</button>
+  `).join('');
+  updateTeaserBox();
+}
+
+function selectChapter(i) {
+  activeChapter = i;
+  document.querySelectorAll('.ch-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+  updateTeaserBox();
+}
+
+function updateTeaserBox() {
+  const sec = SECTIONS[lang][activeChapter];
+  document.getElementById('teaser-section-title').textContent = sec.title;
+  document.getElementById('teaser-excerpt').textContent = `"${sec.excerpt}"`;
+}
+
+// ──────────────────────────────────────────────
+//  CONFIG POLLING
+// ──────────────────────────────────────────────
+async function fetchConfig() {
+  try {
+    const r = await fetch('/api/config');
+    if (!r.ok) return;
+    config = await r.json();
+    updateConfigUI();
+  } catch(e) {}
+}
+
+function updateConfigUI() {
+  const t = T[lang];
+  // Stripe live toggles card visibility
+  const cardSection = document.getElementById('card-section');
+  const stripeNotice = document.getElementById('stripe-live-notice');
+  const sandboxWarning = document.getElementById('sandbox-warning');
+  if (config.stripeLive) {
+    cardSection.style.display = 'none';
+    stripeNotice.style.display = 'block';
+    sandboxWarning.style.display = 'none';
+  } else {
+    cardSection.style.display = 'block';
+    stripeNotice.style.display = 'none';
+    sandboxWarning.style.display = 'flex';
+  }
+  // Pills
+  const mp = document.getElementById('mailjet-pill');
+  const sp = document.getElementById('stripe-pill');
+  mp.textContent = t.mailjetPill(config.mailjetLive);
+  mp.className = 'pill ' + (config.mailjetLive ? 'live' : 'sim');
+  sp.textContent = t.stripePill(config.stripeLive);
+  sp.className = 'pill ' + (config.stripeLive ? 'live' : 'sim');
+}
+
+// ──────────────────────────────────────────────
+//  INBOX POLLING
+// ──────────────────────────────────────────────
+async function fetchEmails() {
+  try {
+    const r = await fetch('/api/debug/emails');
+    if (!r.ok) return;
+    recentEmails = await r.json();
+    renderInbox();
+  } catch(e) {}
+}
+
+function renderInbox() {
+  const t = T[lang];
+  const area = document.getElementById('inbox-area');
+  if (!recentEmails.length) {
+    area.innerHTML = `<div class="empty-inbox">
+      <div class="empty-inbox-icon">📭</div>
+      <div class="empty-inbox-title">${t.emptyTitle}</div>
+      <p class="empty-inbox-desc">${t.emptyDesc}</p>
+    </div>`;
+    return;
+  }
+  area.innerHTML = recentEmails.map(m => `
+    <div class="email-card">
+      <div class="email-card-header">
+        <div class="email-meta">
+          <span class="delivered-badge">${t.delivered}</span>
+          <span style="color:var(--gray-500);font-weight:700">${t.emailFrom}</span>
+          <span style="font-family:monospace;color:var(--gray-600)">${config.senderEmail || 'noreply@coreshiftdiet.com'}</span>
+          <span style="color:var(--gray-500);font-weight:700">${t.emailTo}</span>
+          <span style="font-family:monospace;font-weight:700">${m.to}</span>
+        </div>
+        <span class="email-time">${new Date(m.timestamp).toLocaleTimeString()}</span>
+      </div>
+      <div class="email-subject">
+        <span style="color:var(--gray-400)">${t.emailSubject}</span> ${m.subject}
+      </div>
+      <div class="email-body">
+        <div class="email-body-inner">${m.html}</div>
+      </div>
+      <div class="email-log">
+        <span>Log Id: ${m.id}</span>
+        <span class="log-ok">${m.notes}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ──────────────────────────────────────────────
+//  FORM
+// ──────────────────────────────────────────────
+function prefillCard() {
+  document.getElementById('card-number').value = '4242 4242 4242 4242';
+  document.getElementById('card-expiry').value = '12/28';
+  document.getElementById('card-cvc').value = '123';
+}
+
+function showError(msg) {
+  const box = document.getElementById('error-box');
+  document.getElementById('error-text').textContent = msg;
+  box.style.display = 'flex';
+}
+
+function hideError() {
+  document.getElementById('error-box').style.display = 'none';
+}
+
+async function handleSubmit() {
+  if (isSubmitting) return;
+  hideError();
+  const email = document.getElementById('email-input').value.trim();
+  const t = T[lang];
+
+  if (!email || !email.includes('@')) {
+    showError(t.errInvalidEmail);
+    return;
+  }
+
+  if (!config.stripeLive) {
+    const cardNum = document.getElementById('card-number').value.replace(/\s/g, '');
+    if (cardNum.length < 16) {
+      showError(t.errInvalidCard);
+      return;
+    }
+  }
+
+  isSubmitting = true;
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = `<div class="spinner"></div><span>${t.submitting}</span>`;
+
+  try {
+    const res = await fetch('/api/checkout/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, language: lang }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Payment failed');
+    if (data.stripeSessionUrl) {
+      window.location.href = data.stripeSessionUrl;
+      return;
+    }
+    purchaseData = data;
+    showSuccessCard(email, data.downloadUrl);
+    fetchEmails();
+  } catch(err) {
+    showError(err.message);
+  } finally {
+    isSubmitting = false;
+    btn.disabled = false;
+    btn.innerHTML = `<span>🔒</span><span id="submit-text">${t.submitText}</span>`;
+  }
+}
+
+function showSuccessCard(email, downloadUrl) {
+  document.getElementById('checkout-card').style.display = 'none';
+  const sc = document.getElementById('success-card');
+  sc.style.display = 'block';
+  document.getElementById('success-email-addr').textContent = email;
+  const dlBtn = document.getElementById('download-btn');
+  dlBtn.href = downloadUrl || `/download?email=${encodeURIComponent(email)}&token=${purchaseData?.purchase?.token || 'demo'}`;
+}
+
+function resetForm() {
+  purchaseData = null;
+  document.getElementById('email-input').value = '';
+  document.getElementById('card-number').value = '';
+  document.getElementById('card-expiry').value = '';
+  document.getElementById('card-cvc').value = '';
+  hideError();
+  document.getElementById('success-card').style.display = 'none';
+  document.getElementById('checkout-card').style.display = 'block';
+}
+
+// ──────────────────────────────────────────────
+//  CARD FORMATTING
+// ──────────────────────────────────────────────
+document.getElementById('card-number').addEventListener('input', function() {
+  let val = this.value.replace(/\D/g, '').substring(0, 16);
+  this.value = val.replace(/(.{4})/g, '$1 ').trim();
+});
+
+document.getElementById('card-expiry').addEventListener('input', function() {
+  let val = this.value.replace(/\D/g, '').substring(0, 4);
+  if (val.length >= 3) val = val.substring(0, 2) + '/' + val.substring(2);
+  this.value = val;
+});
+
+// Enter key submits
+document.getElementById('card-cvc').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') handleSubmit();
+});
+document.getElementById('email-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') handleSubmit();
+});
+
+// ──────────────────────────────────────────────
+//  URL PARAMS (Stripe redirect)
+// ──────────────────────────────────────────────
+function handleUrlParams() {
+  const p = new URLSearchParams(window.location.search);
+  const status = p.get('status');
+  const emailParam = p.get('email');
+  const token = p.get('token');
+  const msg = p.get('msg');
+
+  if (status === 'success' && emailParam && token) {
+    const email = decodeURIComponent(emailParam);
+    purchaseData = { purchase: { email, token }, downloadUrl: `/download?email=${encodeURIComponent(email)}&token=${token}` };
+    showSuccessCard(email, purchaseData.downloadUrl);
+    window.history.replaceState({}, document.title, window.location.pathname);
+  } else if (status === 'canceled') {
+    showError(T[lang].errCanceled);
+    window.history.replaceState({}, document.title, window.location.pathname);
+  } else if (status === 'error' && msg) {
+    showError(`${T[lang].errStripe}: ${decodeURIComponent(msg)}`);
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+}
+
+// ──────────────────────────────────────────────
+//  BOOT
+// ──────────────────────────────────────────────
+(async function init() {
+  applyTranslations();
+  renderChapters();
+  handleUrlParams();
+  await fetchConfig();
+  await fetchEmails();
+  // Poll every 4s
+  setInterval(async () => { await fetchConfig(); await fetchEmails(); }, 4000);
+})();
+</script>
+</body>
+</html>

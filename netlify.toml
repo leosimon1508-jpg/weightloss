@@ -1,0 +1,32 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/config"
+  to = "/.netlify/functions/config"
+  status = 200
+
+[[redirects]]
+  from = "/api/checkout/create"
+  to = "/.netlify/functions/checkout-create"
+  status = 200
+
+[[redirects]]
+  from = "/api/checkout/success"
+  to = "/.netlify/functions/checkout-success"
+  status = 200
+
+[[redirects]]
+  from = "/download"
+  to = "/.netlify/functions/download"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
